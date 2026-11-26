@@ -1,6 +1,7 @@
 import axios from "axios";
 
 import { ValidationError } from "@packages/error-handler";
+import { PLATFORM_FEE_PERCENTAGE } from "../fees.js";
 import {
   PaystackConnectSubaccountResponse,
   PaystackEnvelope,
@@ -90,7 +91,7 @@ export class PaystackClient {
       business_name: input.businessName,
       settlement_bank: input.settlementBank,
       account_number: input.accountNumber,
-      percentage_charge: 10,
+      percentage_charge: PLATFORM_FEE_PERCENTAGE,
     };
 
     const data = await this.post<PaystackConnectSubaccountResponse>(

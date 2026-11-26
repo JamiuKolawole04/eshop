@@ -11,7 +11,7 @@ import {
   ValidationError,
 } from "@packages/error-handler";
 import { redis } from "@packages/redis";
-import { paystack } from "@packages/payment";
+import { PLATFORM_FEE_PERCENTAGE, paystack } from "@packages/payment";
 import {
   SELLER_ORDER_ALERT_JOB,
   orderConfirmationQueue,
@@ -363,10 +363,8 @@ export const createPaystackPayment = async (
 
     const amountInSubunits = Math.round((totalAmount - discountAmount) * 100);
 
-    const PLATFORM_FEE_PERCENT = 10;
-
     const discountFactor = (totalAmount - discountAmount) / totalAmount;
-    const sellerKeep = 1 - PLATFORM_FEE_PERCENT / 100;
+    const sellerKeep = 1 - PLATFORM_FEE_PERCENTAGE / 100;
 
     const { authorizationUrl } = await paystack.initialize({
       email: user.email,
@@ -403,7 +401,9 @@ export const createPaymentIntent = async (
   const { amount, sellerStripeAccountId, sessionId } = req.body;
 
   const customerAccount = Math.round(amount * 100);
-  const platformFee = Math.floor(customerAccount * 0.1);
+  const platformFee = Math.floor(
+    customerAccount * (PLATFORM_FEE_PERCENTAGE / 100),
+  );
 
   try {
     await stripe.accounts.update(sellerStripeAccountId, {
@@ -558,8 +558,6 @@ type MaterializeOutcome = {
   orderIds: string[];
 };
 
-const PLATFORM_FEE_PERCENTAGE = 10;
-
 const materializeOrders = async (
   sessionId: string,
   userId: string,
@@ -596,8 +594,7 @@ const materializeOrders = async (
     "https://www.eshopstore.com.ng";
 
   const sellerBaseUrl =
-    process.env.SELLER_UI_URL?.replace(/\/+$/, "") ||
-    "http://localhost:3001";
+    process.env.SELLER_UI_URL?.replace(/\/+$/, "") || "http://localhost:3001";
 
   const shopGrouped = cart.reduce((acc: any, item: any) => {
     if (!acc[item.shopId]) acc[item.shopId] = [];
