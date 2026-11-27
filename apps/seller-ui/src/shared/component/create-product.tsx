@@ -121,8 +121,7 @@ const ProductForm = ({
   const [pictureUploadingLoader, setPictureUploadingLoader] =
     useState<boolean>(false);
   const [selectedImage, setSelectedImage] = useState<string>("");
-  const [images, setImages] =
-    useState<(UploadedImage | null)[]>(initialImages);
+  const [images, setImages] = useState<(UploadedImage | null)[]>(initialImages);
   const [removedImageFileIds, setRemovedImageFileIds] = useState<string[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [processing, setProcessing] = useState<boolean>(false);
@@ -311,7 +310,9 @@ const ProductForm = ({
         queryClient.invalidateQueries({ queryKey: ["shop-events"] });
 
         toast.success(isEvent ? "Event updated" : "Product updated");
-        router.push(isEvent ? "/dashboard/all-events" : "/dashboard/all-products");
+        router.push(
+          isEvent ? "/dashboard/all-events" : "/dashboard/all-products",
+        );
       } else {
         await axiosInstance.post(`/api/products`, payload);
         queryClient.invalidateQueries({
@@ -413,7 +414,10 @@ const ProductForm = ({
                   {...register("short_description", {
                     required: "Description is required",
                     validate: (value) => {
-                      const wordCount = value.trim().split(/\s*/).length;
+                      const wordCount = value
+                        .trim()
+                        .split(/\s+/)
+                        .filter(Boolean).length;
 
                       return (
                         wordCount <= 150 ||
@@ -478,8 +482,8 @@ const ProductForm = ({
                       message: "Slug must be at least 3 characters long.",
                     },
                     maxLength: {
-                      value: 50,
-                      message: "Slug cannot be longer than 50 characters.",
+                      value: 100,
+                      message: "Slug cannot be longer than 100 characters.",
                     },
                   })}
                 />
@@ -700,7 +704,7 @@ const ProductForm = ({
                     min: { value: 1, message: "Sale Price must be at least 1" },
                     validate: (value) => {
                       if (isNaN(value)) return "Only numbers are allowed";
-                      if (regularPrice && value >= regularPrice) {
+                      if (regularPrice && value > regularPrice) {
                         return "Sale Price must be less than Regular Price";
                       }
                       return true;
