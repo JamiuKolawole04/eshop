@@ -1,7 +1,6 @@
 "use client";
 
 import useLayout from "@/hooks/use-layout";
-import { formatCurrency } from "@packages/ui";
 import { MoveRight } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -14,17 +13,18 @@ export const Hero = () => {
     <div className="bg-[#115061] min-h-[70vh] md:h-[85vh] py-10 md:py-0 flex flex-col justify-center w-full">
       <div className="md:w-[80%] w-[90%] m-auto flex flex-col md:flex-row gap-8 md:gap-0 h-full items-center">
         <div className="w-full md:w-1/2 text-center md:text-left">
-          <p className="font-Roboto font-normal text-white pb-2 text-base sm:text-xl">
-            Starting from {formatCurrency(40, { decimals: false })}
+          <p className="font-Roboto text-white pb-2 text-base sm:text-xl">
+            Shop Smart. Live Better.
           </p>
 
           <h1 className="text-white text-4xl sm:text-5xl lg:text-6xl font-extrabold font-Roboto">
-            The best watch <br /> collection 2026
+            Your One-Stop <br /> Online Shop
           </h1>
 
           <p className="font-oregano text-xl sm:text-2xl lg:text-3xl pt-4 text-white">
-            Exclusive offer <span className="text-yellow-400">10%</span> off
-            this week
+            Discover quality products at great prices.
+            <br />
+            Fashion, electronics, home essentials and more.
           </p>
 
           <br />
@@ -43,10 +43,10 @@ export const Hero = () => {
               layout?.banner ||
               "https://ik.imagekit.io/jnven3dnh3/eshop-products/watch.png"
             }
-            alt="product"
-            width={450}
-            height={450}
-            className="w-[220px] sm:w-[320px] lg:w-[450px] h-auto"
+            alt="Paper shopping bags in a bright homeware store"
+            width={1600}
+            height={1067}
+            className="w-[260px] sm:w-[380px] lg:w-[560px] h-auto"
           />
         </div>
       </div>
