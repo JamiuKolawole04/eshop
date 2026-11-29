@@ -107,6 +107,7 @@ const orderWebhookProxy = proxy("http://localhost:6004", {
   proxyReqPathResolver: (req) => req.originalUrl,
 });
 
+app.use("/api/recommendations", proxy("http://localhost:6008", withClientIp));
 app.use("/api/sellers", proxy("http://localhost:6007", withClientIp));
 app.use("/api/chatting", proxy("http://localhost:6006", withClientIp));
 app.use("/api/admin", proxy("http://localhost:6005", withClientIp));

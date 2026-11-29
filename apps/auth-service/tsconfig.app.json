@@ -10,7 +10,7 @@
     "src/**/*",
     "src/**/*.ts",
     "../../packages/types/src/express.d.ts",
-    "src/**/*.json",
+    "src/**/*.json"
   ],
   "exclude": [
     "out-tsc",
@@ -18,7 +18,7 @@
     "jest.config.ts",
     "jest.config.cts",
     "src/**/*.spec.ts",
-    "src/**/*.test.ts",
+    "src/**/*.test.ts"
   ],
   "references": [
     {
@@ -29,9 +29,6 @@
     },
     {
       "path": "../../packages/error-handler/tsconfig.lib.json"
-    },
-    {
-      "path": "../../packages/prisma/tsconfig.lib.json"
     },
     {
       "path": "../../packages/logs/tsconfig.lib.json"

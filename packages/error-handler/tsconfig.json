@@ -11,6 +11,6 @@
     }
   ],
   "compilerOptions": {
-    "ignoreDeprecations": "none"
+    "ignoreDeprecations": "6.0"
   }
 }

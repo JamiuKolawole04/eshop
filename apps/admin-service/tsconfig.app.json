@@ -25,9 +25,6 @@
       "path": "../../packages/error-handler/tsconfig.lib.json"
     },
     {
-      "path": "../../packages/prisma/tsconfig.lib.json"
-    },
-    {
       "path": "../../packages/payment/tsconfig.lib.json"
     }
   ],
