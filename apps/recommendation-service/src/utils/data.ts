@@ -1,16 +1,22 @@
 import { Products } from "@packages/prisma";
 
-interface UserAction {
+export interface UserAction {
   userId: string;
   productId: string;
-  actionType: string;
+  actionType: "product_view" | "add_to_cart" | "add_to_wishlist" | "purchase";
+}
+
+interface Interaction {
+  userId: string;
+  productId: string;
+  actionType: UserAction["actionType"];
 }
 
 export const preProcessData = (
   userActions: UserAction[],
   products: Products[],
 ) => {
-  const interactions: UserAction[] = userActions.map((action) => ({
+  const interactions: Interaction[] = userActions.map((action) => ({
     userId: action.userId,
     productId: action.productId,
     actionType: action.actionType,
